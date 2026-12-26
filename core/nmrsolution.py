@@ -3475,7 +3475,9 @@ class NMRsolution:
         against the reference list: if at least g.SNAPPED_FRACTION of them
         sit exactly on a reference value, the spectrum was snapped (Mnova
         snap tools or the peak refinement), so this column is matched
-        exactly -- a value that is not exactly on a reference (e.g. an OH/NH
+        exactly -- within half a digital point of the coarser spectrum
+        (g.EXACT_TOL_POINTS, floor g.EXACT_TOL_FLOOR_HZ), so picks a fraction of a
+        Hz off are still matched -- and a value not on a reference (e.g. an OH/NH
         HMBC peak) is excluded instead of being moved onto a nearby proton.
         Otherwise (unsnapped picks: Bruker/JEOL/NMRium, database downloads,
         picking without a 13C or pureshift) the normal window is used.
@@ -3517,9 +3519,32 @@ class NMRsolution:
             logger.info(f"snap {col}: {frac:.0%} of {len(vals)} values on reference -> "
                         f"{'exact' if exact else 'window'} matching")
         if exact:
+            # Proton dimension: "exact" still allows half a digital point of the
+            # coarser spectrum (floor g.EXACT_TOL_FLOOR_HZ). Picks made separately in
+            # each spectrum (e.g. hand-picked aromatic HMBC peaks) can sit a fraction
+            # of a Hz off the HSQC proton; a resolved neighbouring proton can never be
+            # that close, so this cannot move a peak onto the wrong proton.
+            exact_tol = 0.0
+            if proton_dim:
+                exact_tol = None
+                if spectrum_label:
+                    doc = getattr(self.problemdata_json, "json_data", None)
+                    dim = 0 if col == g.F1_PPM else 1
+                    exact_tol = tolerance.match_tolerance_ppm(
+                        doc, spectrum_label, dim,
+                        n_points=g.EXACT_TOL_POINTS, floor_hz=g.EXACT_TOL_FLOOR_HZ)
+                if exact_tol is None:
+                    exact_tol = g.EXACT_TOL_FALLBACK_PPM
+                if getattr(self, "snap_decisions", None):
+                    self.snap_decisions[-1].update(
+                        {"spectrum": spectrum_label, "tolerance_ppm": round(exact_tol, 6)})
+                logger.info(f"snap {spectrum_label} {col}: exact matching within "
+                            f"{exact_tol:.5f} ppm")
+            # within_tolerance() multiplies by EFFECTIVE_TOLERANCE_MULTIPLIER,
+            # so divide here to get exactly exact_tol as the acceptance window
             return self.tidyup_ppm_values(
-                df, refs, col, ppm_tolerance=0.0, detect_ambiguity=detect_ambiguity,
-                ambiguity_margin=tol,
+                df, refs, col, ppm_tolerance=exact_tol / g.EFFECTIVE_TOLERANCE_MULTIPLIER,
+                detect_ambiguity=detect_ambiguity, ambiguity_margin=tol,
             )
         if proton_dim and spectrum_label:
             doc = getattr(self.problemdata_json, "json_data", None)

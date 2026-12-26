@@ -117,6 +117,12 @@ EFFECTIVE_TOLERANCE_MULTIPLIER = 38.5755
 # A correlating spectrum whose proton values sit exactly on the reference list at
 # least this often is treated as snapped: its proton dimension is matched exactly.
 SNAPPED_FRACTION = 0.8
+# Proton dimension in exact (snapped) mode: accept a value within this many digital
+# points of the coarser spectrum of the reference (floor in Hz); fallback in ppm
+# when the export has no sw_Hz / spectral_size / specfrequency metadata.
+EXACT_TOL_POINTS = 0.5
+EXACT_TOL_FLOOR_HZ = 1.0
+EXACT_TOL_FALLBACK_PPM = 0.0015
 
 # Non-destructive exclusion tracking (snap/tidy stage): a correlation that
 # fails a tolerance/exact check is annotated and excluded from the solution

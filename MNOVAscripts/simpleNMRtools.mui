@@ -22,6 +22,10 @@
 		    <text>integrate 2D</text>
 			<icon>ricares:integrate2D.png</icon>
 		</action>
+		<action name="simpleNMRtools_exportFIDs">
+		    <text>export FIDs</text>
+			<icon>ricares:exportFIDs.png</icon>
+		</action>
         <action name="simpleNMRtools_simpleREPORT_eeh">
 		    <text>report</text>
 			<icon>ricares:Report.png</icon>
@@ -40,6 +44,7 @@
 				<addaction name = "simpleNMRtools_snapToCarbonHSQC_eeh" at="asvOptions"/>
 				<addaction name = "simpleNMRtools_simpleREPORT_eeh" at="asvOptions"/>
 				<addaction name = "simpleNMRtools_simpleIntegrate" at="asvOptions"/>
+				<addaction name = "simpleNMRtools_exportFIDs" at="asvOptions"/>
 				<addaction name = "simpleNMRtools_simpleNMRhelp" at="asvOptions"/>
 			</submenu>
 		</menu>
@@ -65,6 +70,10 @@
 			<group id="simpleIntegrate" name="Simple Integrate 2D">
 			    <icon>ricares:integrate2D.png</icon>
 				<addaction name="simpleNMRtools_simpleIntegrate"/>
+			</group>
+			<group id="exportFIDs" name="Export FIDs">
+			    <icon>ricares:exportFIDs.png</icon>
+				<addaction name="simpleNMRtools_exportFIDs"/>
 			</group>
             <group id="simpleREPORT_eeh" name="Simple Report">
 			    <icon>ricares:Report.png</icon>
