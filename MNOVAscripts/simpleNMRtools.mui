@@ -26,6 +26,10 @@
 		    <text>export FIDs</text>
 			<icon>ricares:exportFIDs.png</icon>
 		</action>
+		<action name="simpleNMRtools_readDGBpeaks">
+		    <text>read DGB peaks</text>
+			<icon>ricares:readDGBpeaks.png</icon>
+		</action>
         <action name="simpleNMRtools_simpleREPORT_eeh">
 		    <text>report</text>
 			<icon>ricares:Report.png</icon>
@@ -45,6 +49,7 @@
 				<addaction name = "simpleNMRtools_simpleREPORT_eeh" at="asvOptions"/>
 				<addaction name = "simpleNMRtools_simpleIntegrate" at="asvOptions"/>
 				<addaction name = "simpleNMRtools_exportFIDs" at="asvOptions"/>
+				<addaction name = "simpleNMRtools_readDGBpeaks" at="asvOptions"/>
 				<addaction name = "simpleNMRtools_simpleNMRhelp" at="asvOptions"/>
 			</submenu>
 		</menu>
@@ -74,6 +79,10 @@
 			<group id="exportFIDs" name="Export FIDs">
 			    <icon>ricares:exportFIDs.png</icon>
 				<addaction name="simpleNMRtools_exportFIDs"/>
+			</group>
+			<group id="readDGBpeaks" name="Read DGB peaks">
+			    <icon>ricares:readDGBpeaks.png</icon>
+				<addaction name="simpleNMRtools_readDGBpeaks"/>
 			</group>
             <group id="simpleREPORT_eeh" name="Simple Report">
 			    <icon>ricares:Report.png</icon>
